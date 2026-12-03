@@ -1,0 +1,7 @@
+@use '../utilities' as *;
+
+// React mount point (the #root element). A percentage min-height on
+// .main-container resolves only against a parent with a definite height.
+.app-root {
+  height: 100%;
+}

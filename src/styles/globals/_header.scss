@@ -1,51 +1,49 @@
 @use '../utilities' as *;
 
 .header__container {
-	margin: 0;
-	padding: 0;
-	width: 100%;
-	height: 66px;
-	overflow: hidden;
-	text-align: center;
-	background: color(secondary, dark);
-	color: color(gray, light);
+  position: relative;
+  background: color(primary, dark);
+  color: color(gray, light);
+  height: $banner-height;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  text-align: center;
+  width: 100%;
 
-	a {
-		text-decoration: none;
-		color: color(gray, light);
-	}
+  a {
+    color: color(gray, light);
+    text-decoration: none;
+  }
 
-	@include breakpoint($small-screen) {
-		padding: 0 0 0 $nav-width;
-		width: calc(100% - #{$nav-width});
-	}
+  @include breakpoint($small-screen) {
+    padding: 0 0 0 $nav-width;
+    width: calc(100% - #{$nav-width});
+  }
 }
 
 .header__nav-toggle {
-  margin: 21px;
   position: absolute;
   top: 0;
   left: 0;
-  width: 28px;
   height: 24px;
+  margin: 21px;
+  width: 28px;
   z-index: 1001;
 
-  input[type="checkbox"] {
-    margin: 0;
+  input[type='checkbox'] {
     position: absolute;
     left: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    z-index: 1;
     cursor: pointer;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    width: 100%;
+    z-index: 1;
 
-    &:checked + span {
-      background: transparent;
-
-      &:before { transform: rotate(-45deg) translate(-4px, 12px); }
-      &:after { transform: rotate(45deg) translate(-1px, -8px); }
-    }
+    &:checked + span { background: transparent; }
+    &:checked + span:before { transform: rotate(-45deg) translate(-4px, 12px); }
+    &:checked + span:after { transform: rotate(45deg) translate(-1px, -8px); }
   }
 
   @include breakpoint($small-screen) { display: none; }
@@ -55,19 +53,19 @@
   position: absolute;
   top: 9.5px;
   left: 0;
-  width: 100%;
+  background: color(gray, light);
   height: 5px;
-  background: color(gray, light);    
+  width: 100%;
 
-  &:before, 
+  &:before,
   &:after {
     position: absolute;
-  	left: 0;    
-    width: 100%;
-    height: 5px;
-    content: "";
+    left: 0;
     background: color(gray, light);
-    transition: all 0.3s ease-out;
+    content: '';
+    height: 5px;
+    transition: $transition;
+    width: 100%;
   }
 
   &:before { top: -9px; }

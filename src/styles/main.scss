@@ -1,5 +1,11 @@
+@use 'utilities/themes';
+
+@use 'base/base';
+@use 'base/app-root';
+@use 'base/grid';
+
 @use 'globals/header';
-@use 'globals/main';
+@use 'globals/theme-toggle';
 @use 'globals/nav';
 @use 'globals/page';
 @use 'globals/footer';

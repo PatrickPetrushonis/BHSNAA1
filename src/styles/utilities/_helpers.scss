@@ -1,27 +1,36 @@
 @use 'mixins' as *;
 @use 'variables' as *;
 
-.bold { font-weight: 700; }
-
-.italic { font-style: italic; }
-
-.center {
-	margin-right: auto !important;
-	margin-left: auto !important;
-	text-align: center !important;
+.mobile-only {
+  @include breakpoint($small-screen) { display: none; }
 }
 
-.responsive {
-	display: inline-block;
-	vertical-align: middle;
+.hide-on-mobile {
+  display: none;
 
-	&.one-third {
-		width: 100%;
-		@include breakpoint($medium-screen) { width: 33%; }
-	}
+  @include breakpoint($small-screen) { display: block; }
+}
 
-	&.two-third {
-		width: 100%;
-		@include breakpoint($medium-screen) { width: 66%; }
-	}
+.hide-on-mobile__inline {
+  display: none;
+
+  @include breakpoint($small-screen) { display: inline-block; }
+}
+
+.hide {
+  display: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.center {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  text-align: center !important;
+}
+
+@each $side in top, right, bottom, left {
+  .marg-#{$side}-0 { margin-#{$side}: 0 !important; }
+  .pad-#{$side}-0 { padding-#{$side}: 0 !important; }
 }

@@ -11,18 +11,17 @@ interface LayoutProps {
 export function Layout({ pagename, children }: LayoutProps) {
   const { isNavOpen, toggleNav } = useNavToggle();
 
-  // Was <title>{{ pagename }}</title> inside <head> in layout.nunjucks.
   // A literal <title> JSX element does not set document.title in a client
-  // render — it must be done as a side effect.
+  // render, so the title is set as a side effect.
   useEffect(() => {
     document.title = pagename;
   }, [pagename]);
 
   return (
-    <div id="page-top" className="main__container">
+    <div id="page-top" className="main-container">
       <Header isNavOpen={isNavOpen} onToggle={toggleNav} />
       <Nav isNavOpen={isNavOpen} />
-      <div className="main__content">
+      <div className="main-content">
         <div className="main__content--centered">{children}</div>
       </div>
       <Footer />

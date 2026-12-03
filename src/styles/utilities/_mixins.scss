@@ -3,5 +3,11 @@
 
 // Mobile first breakpoint
 @mixin breakpoint($point) {
-	@media screen and (min-width: $point) { @content; }
+  @media screen and (min-width: $point) { @content; }
+}
+
+@mixin lift-on-hover {
+  transition: $transition;
+
+  &:hover { transform: translateY(-4px); }
 }

@@ -1,29 +1,75 @@
+@use 'sass:color';
+@use 'sass:map';
 
-// Colors accessible via nested maps
+// Brand palette. Theme roles (surface, text, border, ...) map these
+// tokens to light and dark values in _themes.scss. `primary` is the blue
+// that drives links and focus; `secondary` is the maroon used for headings,
+// rules and cards.
 $color-map: (
-    primary: (
-        light   : #cd8195,
-        mid     : #823348,
-        dark    : #5d2534
-    ),
-    secondary: (
-        light   : #415ca7,
-        dark    : #334882
-    ),
-    gray: (     
-        light   : #f5f5f5,
-        mild    : #bdbdbd,
-        mid     : #616161,
-        dark    : #424242,
-        jet     : #212121
-    ),
+  primary: (
+    light: #8ea2e0,
+    mild: #415ca7,
+    mid: #3a5096,
+    dark: #334882
+  ),
+  secondary: (
+    light: #cd8195,
+    mid: #823348,
+    dark: #5d2534
+  ),
+  gray: (
+    light: #f5f5f5,
+    mild: #bdbdbd,
+    mid: #616161,
+    dark: #424242,
+    jet: #212121
+  )
 );
 
-// Element sizes
+// Translucent tones: gray-jet at 50% for the open nav's shadow, gray-mild at
+// 20% for the card background.
+$gray-jet-50: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.5);
+$gray-mild-20: color.change(map.get(map.get($color-map, gray), mild), $alpha: 0.2);
+
+// Site roles: theme roles beyond the core nine, one `role group tone`
+// entry each. _themes.scss emits a custom property per entry in both themes.
+$site-roles-light: (
+  heading secondary dark,
+  rule secondary mid
+);
+$site-roles-dark: (
+  heading secondary light,
+  rule secondary light
+);
+
+// Media query lower bounds (mobile first)
+$small-screen: 768px;
+$medium-screen: 1024px;
+$large-screen: 1366px;
+
+// Font
+$font-family: 'Oxygen', sans-serif;
+
+// Spacing scale
+$space-xs: 5.5px;
+$space-sm: 11px;
+$space-md: 22px;
+$space-lg: 44px;
+
+// Element sizes. The banner (header and footer) is 66px tall; the
+// sidebar is 250px wide from $small-screen up.
 $nav-width: 250px;
 $banner-height: 66px;
 
-// Media query upper sizes
-$small-screen: 769px;
-$medium-screen: 1024px;
-$large-screen: 1366px;
+// Page-shell padding (library tokens). The header is in the page flow, so
+// the shell reserves no space above the content; the footer is absolute and
+// the shell reserves its height below.
+$header-height: 0;
+$footer-height: $banner-height;
+
+// Motion
+$transition: all 0.3s ease-out;
+
+// Grid
+$grid-columns: 12;
+$grid-gutter: $space-md;

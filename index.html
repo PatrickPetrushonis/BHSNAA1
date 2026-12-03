@@ -5,9 +5,31 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>alumni</title>
+
+    <!--
+      Sets data-theme on <html> before first paint: the saved choice if there
+      is one, otherwise the operating system preference. Running before the
+      stylesheet and the app bundle prevents a flash of the wrong theme. The
+      'theme' storage key and its 'light' | 'dark' values are shared with
+      src/utils/theme.ts.
+    -->
+    <script>
+      (function () {
+        let theme = null;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch {
+          // localStorage can throw (blocked storage); fall back to the OS preference below
+        }
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" class="app-root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

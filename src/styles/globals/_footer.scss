@@ -1,13 +1,13 @@
 @use '../utilities' as *;
 
 .footer__container {
-	position: absolute;
-	bottom: 0;
-	right: 0;
-	width: 100%;
-	height: $banner-height;
-	text-align: center;
-	background: color(secondary, dark);
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: color(primary, dark);
+  height: $banner-height;
+  text-align: center;
+  width: 100%;
 
-	@include breakpoint($small-screen) { width: calc(100% - #{$nav-width}); }
+  @include breakpoint($small-screen) { width: calc(100% - #{$nav-width}); }
 }

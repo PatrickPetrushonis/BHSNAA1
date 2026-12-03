@@ -1,0 +1,95 @@
+@use '../utilities' as *;
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: theme(surface);
+}
+
+body {
+  font-family: $font-family;
+}
+
+iframe {
+  height: auto !important;
+  max-width: 100% !important;
+  min-height: 480px !important;
+  min-width: 100% !important;
+
+  @include breakpoint($small-screen) {
+    min-height: 880px !important;
+  }
+
+  @include breakpoint($medium-screen) {
+    min-height: 1140px !important;
+  }
+}
+
+h1 {
+  font-size: 36px;
+  margin: 0 auto $space-md;
+  text-align: center;
+
+  @include breakpoint($small-screen) {
+    font-size: 44px;
+  }
+}
+
+h2 {
+  font-size: 28px;
+  margin: 0 auto $space-sm;
+  text-align: center;
+
+  @include breakpoint($small-screen) {
+    font-size: 33px;
+    margin: 0 auto $space-md;
+  }
+}
+
+p {
+  margin: 0 0 $space-md;
+}
+
+a {
+  color: theme(link);
+  font-weight: 700;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// Keyboard focus. A component on a fixed-appearance brand bar overrides the
+// color because the bar is dark in both themes.
+:focus-visible {
+  outline: 2px solid theme(focus);
+  outline-offset: 2px;
+}
+
+.main-container {
+  position: relative;
+  background-color: theme(surface);
+  color: theme(text);
+  height: auto;
+  min-height: 100%;
+}
+
+.main-content {
+  margin: 0 auto;
+  padding: $header-height 0 $footer-height;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

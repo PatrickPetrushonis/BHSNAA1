@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 
-/* ── Header (was macro header(rel_path)) ─────────────────────────────── */
+import { ThemeToggle } from './ThemeToggle';
+
+/* ── Header ─────────────────────────────── */
 
 interface HeaderProps {
   isNavOpen: boolean;
@@ -22,14 +24,14 @@ export function Header({ isNavOpen, onToggle }: HeaderProps) {
         />
         <span className="nav-icon"></span>
       </div>
+      <ThemeToggle />
     </div>
   );
 }
 
-/* ── Nav (was macro nav(rel_path)) ───────────────────────────────────── */
-/* rel_path prefix dropped: all links are now root-absolute. Internal
-   pages use <Link> for client-side routing; static PDFs and pages not
-   yet ported stay as plain <a> tags served from /public. */
+/* ── Nav ───────────────────────────────────── */
+/* Internal pages use <Link> for client-side routing; static PDFs and
+   pages served from /public are plain <a> tags. */
 
 interface NavProps {
   isNavOpen: boolean;
@@ -110,21 +112,25 @@ export function Nav({ isNavOpen }: NavProps) {
   );
 }
 
-/* ── Footer (was macro footer()) ─────────────────────────────────────── */
+/* ── Footer ─────────────────────────────────────── */
 
 export function Footer() {
   return (
-    <div className="footer__container">
-      <div className="footer__info"></div>
-    </div>
+    <div className="footer__container"></div>
   );
 }
 
-/* ── NewsletterButton (was macro newsletter(path, type)) ─────────────── */
-/* Original disabled state used href="javascript:void(0)" as a sentinel
-   string. Replaced with path: string | null — null means disabled — so
-   callers (e.g. the newsletters data table) express "no PDF for this
-   period" directly instead of passing a magic string. */
+/* ── NewsletterButton ─────────────── */
+/* path is null when there is no PDF for the period; the button then
+   renders disabled. */
+
+// Complete class strings; a disabled button adds `disabled`.
+const BUTTON_CLASSES: Record<string, { enabled: string; disabled: string }> = {
+  main: { enabled: 'button newsletter__button--main', disabled: 'button newsletter__button--main disabled' },
+  fall: { enabled: 'button newsletter__button--fall', disabled: 'button newsletter__button--fall disabled' },
+  spring: { enabled: 'button newsletter__button--spring', disabled: 'button newsletter__button--spring disabled' },
+};
+const FALLBACK_CLASSES = { enabled: 'button', disabled: 'button disabled' };
 
 interface NewsletterButtonProps {
   path: string | null;
@@ -134,11 +140,12 @@ interface NewsletterButtonProps {
 export function NewsletterButton({ path, type }: NewsletterButtonProps) {
   const isDisabled = path === null;
   const typeLower = type.toLowerCase();
+  const classes = BUTTON_CLASSES[typeLower] ?? FALLBACK_CLASSES;
   const typeCapitalized = type.charAt(0).toUpperCase() + type.slice(1).toLowerCase();
 
   return (
     <a
-      className={`button newsletter__button--${typeLower}${isDisabled ? ' disabled' : ''}`}
+      className={isDisabled ? classes.disabled : classes.enabled}
       href={isDisabled ? undefined : path}
       target="_blank"
       rel="noopener noreferrer"
@@ -149,7 +156,7 @@ export function NewsletterButton({ path, type }: NewsletterButtonProps) {
   );
 }
 
-/* ── OfficerCard (was macro card__officer(position, name, phone, email)) ── */
+/* ── OfficerCard ── */
 
 interface OfficerCardProps {
   position: string;
@@ -173,11 +180,8 @@ export function OfficerCard({ position, name, phone, email }: OfficerCardProps) 
   );
 }
 
-/* ── BoardCard (was macro card__board(name, phone, email)) ──────────── */
-/* Source data sometimes passes an empty string for phone (not omitted),
-   e.g. card__board('Caren Silhavey', '', 'silhavey@att.net'). Made phone
-   optional and conditionally rendered, same as email, so an empty value
-   doesn't render an empty <span>. */
+/* ── BoardCard ──────────── */
+/* phone and email are optional and render only when present. */
 
 interface BoardCardProps {
   name: string;

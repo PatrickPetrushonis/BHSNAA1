@@ -1,0 +1,215 @@
+# Style profile: alumni
+
+Profile for `scss_style_guide.md` (§16). It holds every fact specific to alumni (Vite, React 19 TSX). A rule in the core guide refers here; the core names no file, class, or value of this site. `scripts/check_styles.py --profile <this file>` reads the tables below and compares them to the code (15.7).
+
+*Last reviewed: 2026-12-03. Stack: Vite with Dart Sass (the `sass` package; installing it is enough for `.scss`, no Vite plugin: [Vite docs](https://vite.dev/guide/features)), module system (`@use`, `@forward`, `sass:map`), loaded through `src/styles/main.scss`, imported by `src/App.tsx`. Markup is React 19 TSX and `index.html`. Built-in modules load only with `@use`, and only Dart Sass supports that ([Sass docs](https://sass-lang.com/documentation//modules/math)).*
+
+---
+
+## 0.13 Code outside the styles
+
+Behavior of these is Unknown until read (0.13): `utils/*`.
+
+## 1.1 Layout
+
+```
+src/styles/
+├── main.scss                 entry: the only file that loads base/, globals/ and pages/ partials
+├── utilities/
+│   ├── _index.scss           forwards functions, mixins, variables
+│   ├── _variables.scss       every token
+│   ├── _functions.scss       color(), theme()
+│   ├── _mixins.scss          breakpoint(), lift-on-hover
+│   ├── _themes.scss          emits the theme custom properties
+│   └── _helpers.scss         single-purpose utility classes
+├── base/
+│   ├── _app-root.scss        React mount point height
+│   ├── _base.scss            element defaults, page shell, focus, reduced motion
+│   └── _grid.scss            12-column flex grid
+├── globals/
+│   ├── _header.scss  _theme-toggle.scss  _nav.scss
+│   └── _page.scss  _footer.scss
+└── pages/
+    └── _newsletters.scss  _officers.scss
+```
+
+## 1.4 Reference site
+
+The reference site is the base site (`patrick-petrushonis`, profile `style_profile_base_site.md`). The `utilities/` and `base/` partials are copies of its files with the differences below. Each copy changes only where this repository needs it.
+
+| Partial | Relation to the base site |
+|---|---|
+| `utilities/_functions`, `_helpers`, `_index`, `_mixins` | identical |
+| `utilities/_variables` | differs: palette group `secondary`; site roles `heading` and `rule`; `$nav-width`, `$banner-height`; no `$prose-*` tokens |
+| `utilities/_themes` | identical |
+| `base/_base` | identical |
+| `base/_app-root` | new here |
+| `base/_grid` | identical |
+| `globals/*`, `pages/*` | this repository's own partials; the base site has none of them |
+| `main.scss` | differs: loads this repository's partials |
+| `_about`, `_projects`, `_prose` | base site only |
+
+The checker does not compare this table; 1.4.3 covers it.
+
+## 2.2 Token reference
+
+| Group | Tokens |
+|---|---|
+| Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`light`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
+| Site roles | `$site-roles-light`, `$site-roles-dark`  |
+| Translucent tones | `$gray-jet-50`, `$gray-mild-20` |
+| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Font | `$font-family` |
+| Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
+| Element sizes | `$nav-width` 250px, `$banner-height` 66px |
+| Page-shell padding | `$header-height` (0: the header is in the page flow), `$footer-height` (`$banner-height`) |
+| Motion | `$transition` (`all 0.3s ease-out`) |
+| Grid | `$grid-columns` 12, `$grid-gutter` |
+
+## 2.3 Derived values
+
+`$banner-height` is the height of both the header and the footer, and is the top padding of `.nav__items`. The 13px `top` of `.theme-toggle` is (`$banner-height` − 40px toggle height) / 2. `$footer-height` equals `$banner-height` and becomes the bottom padding of `.main-content`; `$header-height` is 0 because the header is not fixed.
+
+## 3.1 Brand elements
+
+`color()` applies to `.header__container`, `.nav__container`, `.footer__container`, anything inside them, and the officer card title bars (`secondary` `dark`).
+
+## 3.2 Roles
+
+| Role | Purpose | Light | Dark |
+|---|---|---|---|
+| `surface` | Page background | gray-light `#f5f5f5` | gray-jet `#212121` |
+| `text` | Body text | gray-jet `#212121` | gray-light `#f5f5f5` |
+| `text-muted` | Secondary text | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `link` | Link text | primary-mild `#415ca7` | primary-light `#8ea2e0` |
+| `focus` | Focus outline | primary-mild `#415ca7` | primary-light `#8ea2e0` |
+| `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
+| `border-subtle` | Dividers, card and panel borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
+| `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `fill-strong` | Solid fills (unused here) | gray-jet `#212121` | gray-mid `#616161` |
+| `heading` | Page headings (h1, h2) | secondary-dark `#5d2534` | secondary-light `#cd8195` |
+| `rule` | Horizontal rules under headings | secondary-mid `#823348` | secondary-light `#cd8195` |
+
+## 3.4 Theme mechanics
+
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`).
+
+## 3.5 Contrast
+
+**3.5.1** Each role meets its threshold against `surface` in both themes:
+
+| Role | Required | Light | Dark |
+|---|---|---|---|
+| `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.81 | 14.77, 8.57, 6.44 |
+| `heading` | 4.5 | 10.82 | 5.50 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 5.81, 5.68, 14.77 | 6.44, 8.57, **2.60** |
+| `rule` | 3 | 7.65 | 5.50 |
+| `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
+
+Light text on the brand bar (`#f5f5f5` on `#334882`) is 8.06:1; on the officer card title bar (`#f5f5f5` on `#5d2534`) 10.82:1; on the nav hover fill (`#f5f5f5` on `#415ca7`) 5.81:1.
+
+Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
+
+## 4.3 Image mixins
+
+None.
+
+## 5.4 Cascade order
+
+None. No rule wins by load order.
+
+## 7.1 Rows outside the grid
+
+None.
+
+## 7.2 Mount point
+
+The React mount point is `#root` in `index.html`; it carries the class `.app-root`, which has `height: 100%`. A style for `#root` goes on `.app-root` (5.1.2).
+
+## 8.1 Coupled sub-blocks
+
+None.
+
+## 8.2 Hover and transitions
+
+None.
+
+## 9.1 Heading exceptions
+
+`.main__content--centered h1, h2` set their own alignment and margins.
+
+## 9.2 Long-form content
+
+None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and §12.3 of this profile in the same change that first needs it.
+
+## 11.5 Control sizes
+
+The theme toggle is 40px; the nav toggle is 28px by 24px; `a.button` is 38px tall at its default padding; the nav rows are 44px tall.
+
+## 11.7 Status text
+
+None. No component conveys status.
+
+## 11.8 Expanding regions and tabs
+
+The nav (`.nav__container`) expands below `$small-screen`: the checkbox in `.header__nav-toggle` sets `isNavOpen` in `Layout.tsx`, which `Global.tsx` turns into `.nav__visible`. At `$small-screen` and above it is always open.
+
+## 12.1 Layout components and generated rule
+
+The layout component is `Layout` (`Layout.tsx`); `Header`, `Nav` and `Footer` are in `Global.tsx`. There is no page-section component and no generated rule. Class names in `index.html` count as markup uses.
+
+## 12.2 Script-affected selectors
+
+| Selector | Set by | On | Styled in |
+|---|---|---|---|
+| `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `globals/_theme-toggle.scss` |
+| `.nav__visible` | `Global.tsx` | `.nav__container` | `globals/_nav.scss` |
+| `:checked` on the nav toggle input | the user; `Global.tsx` | `.header__nav-toggle input` | `globals/_header.scss` |
+
+Exempt from the `is-` prefix (4.1.2): `.nav__visible`.
+
+## 12.3 Components and hooks
+
+| Partial | Classes | Appearance |
+|---|---|---|
+| `_header` | `.header__container`, `.header__nav-toggle`, `.nav-icon` | Brand bar |
+| `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__items` | Brand bar |
+| `_page` | `.main-content`, `.main__content--centered`, `.bold`, `.button`, `.disabled` | Themed |
+| `_footer` | `.footer__container` | Brand bar |
+| `_newsletters` | `.newsletter__container`, `.newsletter__button--main`, `.newsletter__button--fall`, `.newsletter__button--spring` | Themed |
+| `_officers` | `.card__container`, `.card__officer`, `.card__board`, `.card__officer--title`, `.card__officer--name`, `.card__officer--phone`, `.card__officer--email`, `.card__board--name`, `.card__board--phone`, `.card__board--email` | Themed; title bars brand |
+| `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
+| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_app-root` | `.app-root` | Layout only |
+| `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
+
+## 12.4 Runtime class names
+
+Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`visible ? 'button__return-top is-visible' : 'button__return-top'`).
+
+## 15.9 Checker settings
+
+| Key | Value |
+|---|---|
+| `stack` | React 19 TSX; Vite; Dart Sass |
+| `markup extensions` | `.tsx`, `.ts`, `.html` |
+| `markup roots` | `.`, `../index.html` |
+| `theme key files` | `../index.html`, `utils/theme.ts` |
+| `exempt roles` | `dark:fill-strong` |
+| `!important files` | `base/_base.scss`, `utilities/_helpers.scss`, `globals/_page.scss`, `pages/_officers.scss` |
+
+`theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
+
+
+---
+
+# References
+
+- Vite CSS and Sass: <https://vite.dev/guide/features>
+- Sass interpolation, including custom property values: <https://sass-lang.com/documentation/interpolation/>
+- Sass math module: <https://sass-lang.com/documentation//modules/math>
+- CSS Color Adjustment Module Level 1 (`color-scheme`): <https://www.w3.org/TR/css-color-adjust-1/>
+- WCAG 1.4.3 Contrast (Minimum): <https://w3c.github.io/wcag/understanding/contrast-minimum.html>
+- WCAG 1.4.11 Non-text Contrast: <https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html>
+- Sass mixed declarations (`mixed-decls`): <https://sass-lang.com/d/mixed-decls>
