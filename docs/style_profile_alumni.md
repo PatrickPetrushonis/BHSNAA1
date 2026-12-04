@@ -59,7 +59,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Site roles | `$site-roles-light`, `$site-roles-dark`  |
 | Translucent tones | `$gray-jet-50`, `$gray-mild-20` |
 | Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
-| Font | `$font-family` |
+| Font | `$font-family` (serif, the browser's default font, as before the library; Oxygen is not loaded) |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Element sizes | `$nav-width` 250px, `$banner-height` 66px |
 | Page-shell padding | `$header-height` (0: the header is in the page flow), `$footer-height` (`$banner-height`) |

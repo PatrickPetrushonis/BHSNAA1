@@ -59,6 +59,25 @@
   }
 }
 
+// Element type as the site rendered before the library: the browser's default
+// sizes, weights and margins for headings, and links that take their parent's
+// weight (inside the main content, `.main-content a` sets 600).
+h1 {
+  font-size: 2em;
+  font-weight: 700;
+  margin: 0.67em 0;
+}
+
+h2 {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin: 0.83em 0;
+}
+
+a {
+  font-weight: inherit;
+}
+
 .bold { font-weight: 700; }
 
 // The News page's image and text columns: stacked, then side by side from
