@@ -35,11 +35,13 @@ $gray-mild-20: color.change(map.get(map.get($color-map, gray), mild), $alpha: 0.
 // entry each. _themes.scss emits a custom property per entry in both themes.
 $site-roles-light: (
   heading secondary dark,
-  rule secondary mid
+  rule secondary light,
+  link-hover primary dark
 );
 $site-roles-dark: (
   heading secondary light,
-  rule secondary light
+  rule secondary light,
+  link-hover primary light
 );
 
 // Media query lower bounds (mobile first)
@@ -63,9 +65,9 @@ $banner-height: 66px;
 
 // Page-shell padding (library tokens). The header is in the page flow, so
 // the shell reserves no space above the content; the footer is absolute and
-// the shell reserves its height below.
+// the shell reserves its height and $space-md below (the original 88px).
 $header-height: 0;
-$footer-height: $banner-height;
+$footer-height: $banner-height + $space-md;
 
 // Motion
 $transition: all 0.3s ease-out;

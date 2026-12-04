@@ -7,22 +7,30 @@
     <title>alumni</title>
 
     <!--
-      Sets data-theme on <html> before first paint: the saved choice if there
-      is one, otherwise the operating system preference. Running before the
-      stylesheet and the app bundle prevents a flash of the wrong theme. The
-      'theme' storage key and its 'light' | 'dark' values are shared with
-      src/utils/theme.ts.
+      Sets data-theme on <html> before first paint. With the toggle off
+      (TOGGLE false) it is DEFAULT_THEME; with it on, the saved choice if
+      there is one, otherwise the operating system preference. Running before
+      the stylesheet and the app bundle prevents a flash of the wrong theme.
+      TOGGLE and DEFAULT_THEME match src/utils/theme.ts; the 'theme' storage
+      key and its 'light' | 'dark' values are shared with it.
     -->
     <script>
       (function () {
-        let theme = null;
-        try {
-          theme = localStorage.getItem('theme');
-        } catch {
-          // localStorage can throw (blocked storage); fall back to the OS preference below
-        }
-        if (theme !== 'light' && theme !== 'dark') {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        const TOGGLE = false;
+        const DEFAULT_THEME = 'light';
+        let theme = DEFAULT_THEME;
+        if (TOGGLE) {
+          let saved = null;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch {
+            // localStorage can throw (blocked storage); fall back to the OS preference below
+          }
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
         }
         document.documentElement.setAttribute('data-theme', theme);
       })();

@@ -27,7 +27,7 @@
     text-decoration: none;
 
     &:hover {
-      color: theme(text);
+      color: theme(link-hover);
       text-decoration: underline;
     }
   }
@@ -60,6 +60,25 @@
 }
 
 .bold { font-weight: 700; }
+
+// The News page's image and text columns: stacked, then side by side from
+// $medium-screen.
+.responsive {
+  display: inline-block;
+  vertical-align: middle;
+
+  &.one-third {
+    width: 100%;
+
+    @include breakpoint($medium-screen) { width: 33%; }
+  }
+
+  &.two-third {
+    width: 100%;
+
+    @include breakpoint($medium-screen) { width: 66%; }
+  }
+}
 
 a.button {
   background: theme(surface);

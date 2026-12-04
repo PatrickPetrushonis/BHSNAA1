@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import { THEME_TOGGLE } from '../utils/theme';
 import { ThemeToggle } from './ThemeToggle';
 
 /* ── Header ─────────────────────────────── */
@@ -24,7 +25,7 @@ export function Header({ isNavOpen, onToggle }: HeaderProps) {
         />
         <span className="nav-icon"></span>
       </div>
-      <ThemeToggle />
+      {THEME_TOGGLE && <ThemeToggle />}
     </div>
   );
 }

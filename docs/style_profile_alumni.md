@@ -68,7 +68,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$banner-height` is the height of both the header and the footer, and is the top padding of `.nav__items`. The 13px `top` of `.theme-toggle` is (`$banner-height` − 40px toggle height) / 2. `$footer-height` equals `$banner-height` and becomes the bottom padding of `.main-content`; `$header-height` is 0 because the header is not fixed.
+`$banner-height` is the height of both the header and the footer, and is the top padding of `.nav__items`. The 13px `top` of `.theme-toggle` is (`$banner-height` − 40px toggle height) / 2. `$footer-height` is `$banner-height` + `$space-md` (88px, the original bottom padding) and becomes the bottom padding of `.main-content`; `$header-height` is 0 because the header is not fixed.
 
 ## 3.1 Brand elements
 
@@ -88,27 +88,34 @@ The checker does not compare this table; 1.4.3 covers it.
 | `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
 | `fill-strong` | Solid fills (unused here) | gray-jet `#212121` | gray-mid `#616161` |
 | `heading` | Page headings (h1, h2) | secondary-dark `#5d2534` | secondary-light `#cd8195` |
-| `rule` | Horizontal rules under headings | secondary-mid `#823348` | secondary-light `#cd8195` |
+| `rule` | Horizontal rules under headings | secondary-light `#cd8195` | secondary-light `#cd8195` |
+| `link-hover` | Link text on hover | primary-dark `#334882` | primary-light `#8ea2e0` |
 
 ## 3.4 Theme mechanics
 
-An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. `ThemeToggle.tsx` flips it through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`).
+An inline script in `index.html`'s `<head>` sets `data-theme` before first paint. The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.ts` (and `TOGGLE` in the `index.html` script) is `false`, so the site shows only in `DEFAULT_THEME` (`light`, the site's original colors) and `Global.tsx` does not render `ThemeToggle.tsx`. With the flag `true` the component flips `data-theme` through `utils/theme.ts` and saves the choice. `index.html` and `utils/theme.ts` hard-code the same `localStorage` key (`theme`), flag and default.
 
 ## 3.5 Contrast
 
-**3.5.1** Each role meets its threshold against `surface` in both themes:
+**3.5.1** Each role meets its threshold against `surface` in both themes, except the exempt roles below:
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
 | `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.81 | 14.77, 8.57, 6.44 |
-| `heading` | 4.5 | 10.82 | 5.50 |
+| `heading`, `link-hover` | 4.5 | 10.82, 8.06 | 5.50, 6.44 |
 | `focus`, `border-strong`, `fill-strong` | 3 | 5.81, 5.68, 14.77 | 6.44, 8.57, **2.60** |
-| `rule` | 3 | 7.65 | 5.50 |
+| `rule` | 3 | **2.69** | 5.50 |
 | `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
 
 Light text on the brand bar (`#f5f5f5` on `#334882`) is 8.06:1; on the officer card title bar (`#f5f5f5` on `#5d2534`) 10.82:1; on the nav hover fill (`#f5f5f5` on `#415ca7`) 5.81:1.
 
-Exempt role: dark `fill-strong` (2.60:1 against `surface`), listed in §15.9. No rule uses `fill-strong`.
+Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) and light `rule` (2.69:1, the original rule color `#cd8195`, 3.6.6). No rule uses `fill-strong`; the rule is decorative and sits under a heading.
+
+## 3.6 Color audit exceptions
+
+| Selector and property | Reason |
+|---|---|
+| `.main__container { background }` | The element is `.main-container`; it keeps `#f5f5f5` (`surface`). |
 
 ## 4.3 Image mixins
 
@@ -175,7 +182,7 @@ Exempt from the `is-` prefix (4.1.2): `.nav__visible`.
 | `_header` | `.header__container`, `.header__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_nav` | `.nav__container`, `.nav__items` | Brand bar |
-| `_page` | `.main-content`, `.main__content--centered`, `.bold`, `.button`, `.disabled` | Themed |
+| `_page` | `.main-content`, `.main__content--centered`, `.bold`, `.responsive`, `.one-third`, `.two-third`, `.button`, `.disabled` | Themed |
 | `_footer` | `.footer__container` | Brand bar |
 | `_newsletters` | `.newsletter__container`, `.newsletter__button--main`, `.newsletter__button--fall`, `.newsletter__button--spring` | Themed |
 | `_officers` | `.card__container`, `.card__officer`, `.card__board`, `.card__officer--title`, `.card__officer--name`, `.card__officer--phone`, `.card__officer--email`, `.card__board--name`, `.card__board--phone`, `.card__board--email` | Themed; title bars brand |
@@ -196,7 +203,7 @@ Applies (React). Classes are set with `className`. A state-dependent class is a 
 | `markup extensions` | `.tsx`, `.ts`, `.html` |
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
-| `exempt roles` | `dark:fill-strong` |
+| `exempt roles` | `dark:fill-strong`, `light:rule` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss`, `globals/_page.scss`, `pages/_officers.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.

@@ -14,16 +14,14 @@ export function NewsPage({ data }: NewsPageProps) {
         <div key={i}>
           <h2>{section.heading}</h2>
 
-          <div className="flex-content">
-            <div className="flex__small--12 flex__large--4">
-              <img src={section.image.src} alt={section.image.alt} />
-            </div>
+          <div className="responsive one-third">
+            <img src={section.image.src} alt={section.image.alt} />
+          </div>
 
-            <div className="flex__small--12 flex__large--8">
-              {section.paragraphs.map((paragraph, j) => (
-                <p key={j}>{paragraph}</p>
-              ))}
-            </div>
+          <div className="responsive two-third">
+            {section.paragraphs.map((paragraph, j) => (
+              <p key={j}>{paragraph}</p>
+            ))}
           </div>
         </div>
       ))}
