@@ -58,7 +58,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Palette | `$color-map`: `primary` (`light`, `mild`, `mid`, `dark`), `secondary` (`light`, `mid`, `dark`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark`  |
 | Translucent tones | `$gray-jet-50`, `$gray-mild-20` |
-| Breakpoints | `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Breakpoints | `$small-screen` 769px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` (serif, the browser's default font, as before the library; Oxygen is not loaded) |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Element sizes | `$nav-width` 250px, `$banner-height` 66px |
@@ -220,3 +220,9 @@ Applies (React). Classes are set with `className`. A state-dependent class is a 
 - WCAG 1.4.3 Contrast (Minimum): <https://w3c.github.io/wcag/understanding/contrast-minimum.html>
 - WCAG 1.4.11 Non-text Contrast: <https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html>
 - Sass mixed declarations (`mixed-decls`): <https://sass-lang.com/d/mixed-decls>
+
+## 0.18 Layout audit exceptions
+
+| Item | Reason |
+|---|---|
+| `* { font-family }` | The original set no font family, so the browser's default serif face rendered (computed `"Times New Roman"`); `$font-family: serif` names that default, so the computed string differs and the face does not (0.20). |

@@ -60,7 +60,7 @@
 }
 
 // Element type as the site rendered before the library: the browser's default
-// sizes, weights and margins for headings, and links that take their parent's
+// sizes, weights and margins for headings and paragraphs, and links that take their parent's
 // weight (inside the main content, `.main-content a` sets 600).
 h1 {
   font-size: 2em;
@@ -76,6 +76,10 @@ h2 {
 
 a {
   font-weight: inherit;
+}
+
+p {
+  margin: 1em 0;
 }
 
 .bold { font-weight: 700; }

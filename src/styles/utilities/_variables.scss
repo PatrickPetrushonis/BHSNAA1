@@ -45,7 +45,7 @@ $site-roles-dark: (
 );
 
 // Media query lower bounds (mobile first)
-$small-screen: 768px;
+$small-screen: 769px; // the original's breakpoint; the shared library's value is 768px
 $medium-screen: 1024px;
 $large-screen: 1366px;
 
