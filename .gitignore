@@ -44,3 +44,12 @@ vite.config.ts.timestamp-*
 # Optional
 .npm
 .yarn-integrity
+pnpm-debug.log*
+lerna-debug.log*
+dist-ssr
+*.local
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
