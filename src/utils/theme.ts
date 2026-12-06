@@ -1,11 +1,10 @@
+import { DEFAULT_THEME, THEME_TOGGLE } from './theme.config';
+
 export type Theme = 'light' | 'dark';
 
-// The light/dark toggle is a component that this flag turns on or off: true
-// shows ThemeToggle in the header and lets the visitor choose; false shows the
-// site only in DEFAULT_THEME. Keep both values in sync with the inline script
-// in index.html.
-export const THEME_TOGGLE = false;
-export const DEFAULT_THEME: Theme = 'light';
+// THEME_TOGGLE and DEFAULT_THEME are the site's own settings, kept in
+// theme.config.ts.
+export { DEFAULT_THEME, THEME_TOGGLE };
 
 // The saved choice. Keep this key and the 'light' | 'dark' values in sync
 // with the inline script in index.html.
