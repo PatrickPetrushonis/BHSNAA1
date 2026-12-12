@@ -73,7 +73,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header__container`, `.nav__container`, `.footer__container`, anything inside them, and the officer card title bars (`secondary` `dark`).
+`color()` applies to `.header__container`, `.nav__container`, `.footer__container`, anything inside them, the officer card title bars (`secondary` `dark`) and the return-to-top button (`primary` `dark`, the header's color, with a `gray` `light` border).
 
 ## 3.2 Roles
 
@@ -87,7 +87,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
 | `border-subtle` | Dividers, card and panel borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
 | `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `fill-strong` | Solid fills (the return-to-top button) | gray-jet `#212121` | gray-mid `#616161` |
+| `fill-strong` | Solid fills (unused here) | gray-jet `#212121` | gray-mid `#616161` |
 | `heading` | Page headings (h1, h2) | secondary-dark `#5d2534` | secondary-light `#cd8195` |
 | `rule` | Horizontal rules under headings | secondary-light `#cd8195` | secondary-light `#cd8195` |
 | `link-hover` | Link text on hover | primary-dark `#334882` | primary-light `#8ea2e0` |
@@ -110,7 +110,7 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 Light text on the brand bar (`#f5f5f5` on `#334882`) is 8.06:1; on the officer card title bar (`#f5f5f5` on `#5d2534`) 10.82:1; on the nav hover fill (`#f5f5f5` on `#415ca7`) 5.81:1.
 
-Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) and light `rule` (2.69:1, the original rule color `#cd8195`, 3.6.6). The return-to-top button uses `fill-strong` and has no dark theme while `THEME_TOGGLE` is false; the `rule` role is decorative and sits under a heading.
+Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) and light `rule` (2.69:1, the original rule color `#cd8195`, 3.6.6). No rule uses `fill-strong`; the rule is decorative and sits under a heading.
 
 ## 3.6 Color audit exceptions
 
