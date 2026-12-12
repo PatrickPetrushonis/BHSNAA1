@@ -28,7 +28,7 @@ src/styles/
 │   └── _grid.scss            12-column flex grid
 ├── globals/
 │   ├── _header.scss  _theme-toggle.scss  _nav.scss
-│   └── _page.scss  _footer.scss
+│   └── _page.scss  _footer.scss  _return-top.scss
 └── pages/
     └── _newsletters.scss  _officers.scss
 ```
@@ -63,6 +63,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Element sizes | `$nav-width` 250px, `$banner-height` 66px |
 | Page-shell padding | `$header-height` (0: the header is in the page flow), `$footer-height` (`$banner-height`) |
+| Return-to-top | `$return-top-offset` (`$banner-height` + `$space-sm`) |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 
@@ -86,7 +87,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
 | `border-subtle` | Dividers, card and panel borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
 | `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `fill-strong` | Solid fills (unused here) | gray-jet `#212121` | gray-mid `#616161` |
+| `fill-strong` | Solid fills (the return-to-top button) | gray-jet `#212121` | gray-mid `#616161` |
 | `heading` | Page headings (h1, h2) | secondary-dark `#5d2534` | secondary-light `#cd8195` |
 | `rule` | Horizontal rules under headings | secondary-light `#cd8195` | secondary-light `#cd8195` |
 | `link-hover` | Link text on hover | primary-dark `#334882` | primary-light `#8ea2e0` |
@@ -109,7 +110,7 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 Light text on the brand bar (`#f5f5f5` on `#334882`) is 8.06:1; on the officer card title bar (`#f5f5f5` on `#5d2534`) 10.82:1; on the nav hover fill (`#f5f5f5` on `#415ca7`) 5.81:1.
 
-Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) and light `rule` (2.69:1, the original rule color `#cd8195`, 3.6.6). No rule uses `fill-strong`; the rule is decorative and sits under a heading.
+Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) and light `rule` (2.69:1, the original rule color `#cd8195`, 3.6.6). The return-to-top button uses `fill-strong` and has no dark theme while `THEME_TOGGLE` is false; the `rule` role is decorative and sits under a heading.
 
 ## 3.6 Color audit exceptions
 
@@ -151,7 +152,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 40px; the nav toggle is 28px by 24px; `a.button` is 38px tall at its default padding; the nav rows are 44px tall.
+The theme toggle is 40px; the nav toggle is 28px by 24px; `a.button` is 38px tall at its default padding; the nav rows are 44px tall; the return-to-top button is a 44px circle.
 
 ## 11.7 Status text
 
@@ -184,6 +185,7 @@ Exempt from the `is-` prefix (4.1.2): `.nav__visible`.
 | `_nav` | `.nav__container`, `.nav__items` | Brand bar |
 | `_page` | `.main-content`, `.main__content--centered`, `.bold`, `.responsive`, `.one-third`, `.two-third`, `.button`, `.disabled` | Themed |
 | `_footer` | `.footer__container` | Brand bar |
+| `_return-top` | `.button__return-top`, `.is-visible` | Themed |
 | `_newsletters` | `.newsletter__container`, `.newsletter__button--main`, `.newsletter__button--fall`, `.newsletter__button--spring` | Themed |
 | `_officers` | `.card__container`, `.card__officer`, `.card__board`, `.card__officer--title`, `.card__officer--name`, `.card__officer--phone`, `.card__officer--email`, `.card__board--name`, `.card__board--phone`, `.card__board--email` | Themed; title bars brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |

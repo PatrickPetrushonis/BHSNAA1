@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import type { ReactNode } from 'react';
 import { Header, Nav, Footer } from './Global';
+import { ScrollToTop } from './ScrollToTop';
 import { useNavToggle } from '../utils/useNavToggle';
 
 interface LayoutProps {
@@ -24,6 +25,7 @@ export function Layout({ pagename, children }: LayoutProps) {
       <div className="main-content">
         <div className="main__content--centered">{children}</div>
       </div>
+      <ScrollToTop />
       <Footer />
     </div>
   );

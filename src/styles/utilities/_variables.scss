@@ -69,6 +69,10 @@ $banner-height: 66px;
 $header-height: 0;
 $footer-height: $banner-height + $space-md;
 
+// The return-to-top button's distance from the bottom of the window: it clears the footer bar
+// ($banner-height) by $space-sm.
+$return-top-offset: $banner-height + $space-sm;
+
 // Motion
 $transition: all 0.3s ease-out;
 
