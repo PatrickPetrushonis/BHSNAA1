@@ -5,7 +5,7 @@
 // which icon shows.
 .theme-toggle {
   position: absolute;
-  top: 13px; // (66px banner - 40px toggle) / 2
+  top: 12px; // (66px banner - 42px toggle) / 2
   right: $space-md;
   align-items: center;
   background: transparent;
@@ -14,11 +14,11 @@
   color: color(gray, light);
   cursor: pointer;
   display: flex;
-  height: 40px;
+  height: 42px;
   justify-content: center;
   padding: 0;
   transition: $transition;
-  width: 40px;
+  width: 42px;
 
   &:hover { background-color: color(primary, mild); }
 }
