@@ -35,7 +35,7 @@ src/styles/
 
 ## 1.4 Reference site
 
-The reference site is the base site (`patrick-petrushonis`, profile `style_profile_base_site.md`). The `utilities/` and `base/` partials are copies of its files with the differences below. Each copy changes only where this repository needs it.
+The reference site is the base site. The `utilities/` and `base/` partials are copies of its files with the differences below. Each copy changes only where this repository needs it.
 
 | Partial | Relation to the base site |
 |---|---|
