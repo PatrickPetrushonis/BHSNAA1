@@ -69,7 +69,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$banner-height` is the height of both the header and the footer, and is the top padding of `.nav__items`. The 13px `top` of `.theme-toggle` is (`$banner-height` − 40px toggle height) / 2. `$footer-height` is `$banner-height` + `$space-md` (88px, the original bottom padding) and becomes the bottom padding of `.main-content`; `$header-height` is 0 because the header is not fixed.
+`$banner-height` is the height of both the header and the footer, and is the top padding of `.nav__items`. The 12px `top` of `.theme-toggle` is (`$banner-height` − 42px toggle height) / 2. `$footer-height` is `$banner-height` + `$space-md` (88px, the original bottom padding) and becomes the bottom padding of `.main-content`; `$header-height` is 0 because the header is not fixed.
 
 ## 3.1 Brand elements
 
@@ -152,7 +152,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 40px; the nav toggle is 28px by 24px; `a.button` is 38px tall at its default padding; the nav rows are 44px tall; the return-to-top button is a 44px circle.
+The theme toggle is 42px; the nav toggle is 28px by 24px; `a.button` is 38px tall at its default padding; the nav rows are 44px tall; the return-to-top button is a 44px circle.
 
 ## 11.7 Status text
 
