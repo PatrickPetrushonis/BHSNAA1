@@ -63,7 +63,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Element sizes | `$nav-width` 250px, `$banner-height` 66px |
 | Page-shell padding | `$header-height` (0: the header is in the page flow), `$footer-height` (`$banner-height`) |
-| Return-to-top | `$return-top-offset` (`$banner-height` + `$space-sm`) |
+| Layering | `$button-return-top` (z-index) |
 | Motion | `$transition` (`all 0.3s ease-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
 
