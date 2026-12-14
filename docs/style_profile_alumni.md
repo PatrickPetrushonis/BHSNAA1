@@ -14,7 +14,7 @@ Behavior of these is Unknown until read (0.13): `utils/*`.
 
 ```
 src/styles/
-├── main.scss                 entry: the only file that loads base/, globals/ and pages/ partials
+├── main.scss                 entry: the only file that loads base/, components/, globals/ and pages/ partials
 ├── utilities/
 │   ├── _index.scss           forwards functions, mixins, variables
 │   ├── _variables.scss       every token
@@ -26,9 +26,11 @@ src/styles/
 │   ├── _app-root.scss        React mount point height
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
+├── components/
+│   └── _buttons.scss  _buttons-tokens.scss
 ├── globals/
 │   ├── _header.scss  _theme-toggle.scss  _nav.scss
-│   └── _page.scss  _footer.scss  _return-top.scss
+│   └── _page.scss  _footer.scss
 └── pages/
     └── _newsletters.scss  _officers.scss
 ```
@@ -46,6 +48,7 @@ The reference site is the base site. The `utilities/` and `base/` partials are c
 | `base/_app-root` | new here |
 | `base/_grid` | identical |
 | `globals/*`, `pages/*` | this repository's own partials; the base site has none of them |
+| `components/_buttons`, `_buttons-tokens` | `_buttons` is the buttons pack's file; `_buttons-tokens` holds this site's values |
 | `main.scss` | differs: loads this repository's partials |
 | `_about`, `_projects`, `_prose` | base site only |
 
@@ -152,7 +155,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-The theme toggle is 42px; the nav toggle is 28px by 24px; `a.button` is 38px tall at its default padding; the nav rows are 44px tall; the return-to-top button is a 44px circle.
+The theme toggle is 42px; the nav toggle is 28px by 24px; `a.button` is 40px tall (16px line height, 11px padding and a 1px border on each side); the nav rows are 44px tall; the return-to-top button is a 44px circle.
 
 ## 11.7 Status text
 
@@ -185,7 +188,7 @@ Exempt from the `is-` prefix (4.1.2): `.nav__visible`.
 | `_nav` | `.nav__container`, `.nav__items` | Brand bar |
 | `_page` | `.main-content`, `.main__content--centered`, `.bold`, `.responsive`, `.one-third`, `.two-third`, `.button`, `.disabled` | Themed |
 | `_footer` | `.footer__container` | Brand bar |
-| `_return-top` | `.button__return-top`, `.is-visible` | Themed |
+| `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible` | Brand fills |
 | `_newsletters` | `.newsletter__container`, `.newsletter__button--main`, `.newsletter__button--fall`, `.newsletter__button--spring` | Themed |
 | `_officers` | `.card__container`, `.card__officer`, `.card__board`, `.card__officer--title`, `.card__officer--name`, `.card__officer--phone`, `.card__officer--email`, `.card__board--name`, `.card__board--phone`, `.card__board--email` | Themed; title bars brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |

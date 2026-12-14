@@ -103,25 +103,25 @@ p {
   }
 }
 
+// The buttons pack (components/_buttons.scss) sets the shape from components/_buttons-tokens.scss.
+// `.main-content a` (one class and an element) outranks the pack's one-class `.button`, so the text
+// colors and the removed underline are stated here at the same weight; the pack's hover fill also
+// reaches a disabled button, so that is restated too.
 a.button {
-  background: theme(surface);
-  border: 1px solid theme(link);
-  border-radius: 3px;
   color: theme(link);
-  display: inline-block;
-  margin: $space-md 0;
-  padding: $space-sm $space-md;
   text-decoration: none !important;
-  transition: 0.3s all linear;
 
   &:not(.disabled):hover {
-    background: theme(link);
     color: theme(surface);
   }
 
   &.disabled {
-    background: color(gray, mild);
+    background-color: color(gray, mild);
     cursor: default;
     opacity: 0.5;
+
+    &:hover {
+      background-color: color(gray, mild);
+    }
   }
 }
