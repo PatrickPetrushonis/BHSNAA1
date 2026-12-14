@@ -120,6 +120,9 @@ Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) an
 | Selector and property | Reason |
 |---|---|
 | `.main__container { background }` | The element is `.main-container`; it keeps `#f5f5f5` (`surface`). |
+| `a.button { background }` | The button pack declares the same color as `.button { background-color }` from the tokens file. |
+| `a.button { border }` | The button pack declares the same color as `.button { border }` from the tokens file. |
+| `a.button:not(.disabled):hover { background }` | The button pack declares the same color as `.button { background-color }` from the tokens file. |
 
 ## 4.3 Image mixins
 
