@@ -82,15 +82,15 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background | gray-light `#f5f5f5` | gray-jet `#212121` |
-| `text` | Body text | gray-jet `#212121` | gray-light `#f5f5f5` |
-| `text-muted` | Secondary text | gray-mid `#616161` | gray-mild `#bdbdbd` |
+| `surface` | Page background | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `link` | Link text | primary-mild `#415ca7` | primary-light `#8ea2e0` |
 | `focus` | Focus outline | primary-mild `#415ca7` | primary-light `#8ea2e0` |
-| `border` | Structural lines | gray-mid `#616161` | gray-mid `#616161` |
-| `border-subtle` | Dividers, card and panel borders | gray-mild `#bdbdbd` | gray-dark `#424242` |
-| `border-strong` | Borders that signal state | gray-mid `#616161` | gray-mild `#bdbdbd` |
-| `fill-strong` | Solid fills (unused here) | gray-jet `#212121` | gray-mid `#616161` |
+| `border` | Structural lines | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers, card and panel borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid fills (unused here) | gray-jet `#21262b` | gray-mid `#5a6877` |
 | `heading` | Page headings (h1, h2) | secondary-dark `#5d2534` | secondary-light `#cd8195` |
 | `rule` | Horizontal rules under headings | secondary-light `#cd8195` | secondary-light `#cd8195` |
 | `link-hover` | Link text on hover | primary-dark `#334882` | primary-light `#8ea2e0` |
@@ -105,24 +105,36 @@ An inline script in `index.html`'s `<head>` sets `data-theme` before first paint
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 14.77, 5.68, 5.81 | 14.77, 8.57, 6.44 |
-| `heading`, `link-hover` | 4.5 | 10.82, 8.06 | 5.50, 6.44 |
-| `focus`, `border-strong`, `fill-strong` | 3 | 5.81, 5.68, 14.77 | 6.44, 8.57, **2.60** |
-| `rule` | 3 | **2.69** | 5.50 |
-| `border`, `border-subtle` | none (structural) | 5.68, 1.72 | 2.60, 1.60 |
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 5.64 | 13.58, 7.10, 6.10 |
+| `heading`, `link-hover` | 4.5 | 10.51, 7.82 | 5.21, 6.10 |
+| `focus`, `border-strong`, `fill-strong` | 3 | 5.64, 5.08, 13.58 | 6.10, 7.10, **2.67** |
+| `rule` | 3 | **2.61** | 5.21 |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-Light text on the brand bar (`#f5f5f5` on `#334882`) is 8.06:1; on the officer card title bar (`#f5f5f5` on `#5d2534`) 10.82:1; on the nav hover fill (`#f5f5f5` on `#415ca7`) 5.81:1.
+Light text on the brand bar (`#f0f2f3` on `#334882`) is 7.82:1; on the officer card title bar (`#f0f2f3` on `#5d2534`) 10.51:1; on the nav hover fill (`#f0f2f3` on `#415ca7`) 5.64:1.
 
-Exempt roles, listed in §15.9: dark `fill-strong` (2.60:1 against `surface`) and light `rule` (2.69:1, the original rule color `#cd8195`, 3.6.6). No rule uses `fill-strong`; the rule is decorative and sits under a heading.
+Exempt roles, listed in §15.9: dark `fill-strong` (2.67:1 against `surface`) and light `rule` (2.61:1, the original rule color `#cd8195`, 3.6.6). No rule uses `fill-strong`; the rule is decorative and sits under a heading.
 
 ## 3.6 Color audit exceptions
 
 | Selector and property | Reason |
 |---|---|
-| `.main__container { background }` | The element is `.main-container`; it keeps `#f5f5f5` (`surface`). |
+| `.main__container { background }` | The element is `.main-container`; it keeps `#f0f2f3` (`surface`). |
 | `a.button { background }` | The button pack declares the same color as `.button { background-color }` from the tokens file. |
 | `a.button { border }` | The button pack declares the same color as `.button { border }` from the tokens file. |
 | `a.button:not(.disabled):hover { background }` | The button pack declares the same color as `.button { background-color }` from the tokens file. |
+
+## 3.6 Color remap
+
+Each row is an original color the new stylesheet holds as another value; the audit reads the original as the new value.
+
+| Original | New | Reason |
+|---|---|---|
+| `#f5f5f5` | `#f0f2f3` | `gray` `light` of the gray palette the sites share (owner, 2026-12-14). |
+| `#bdbdbd` | `#a9b2bc` | `gray` `mild` of the gray palette the sites share (owner, 2026-12-14). |
+| `#616161` | `#5a6877` | `gray` `mid` of the gray palette the sites share (owner, 2026-12-14). |
+| `#424242` | `#434c56` | `gray` `dark` of the gray palette the sites share (owner, 2026-12-14). |
+| `#212121` | `#21262b` | `gray` `jet` of the gray palette the sites share (owner, 2026-12-14). |
 
 ## 4.3 Image mixins
 
