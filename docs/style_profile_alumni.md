@@ -191,8 +191,11 @@ The layout component is `Layout` (`Layout.tsx`); `Header`, `Nav` and `Footer` ar
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `globals/_theme-toggle.scss` |
 | `.nav__visible` | `Global.tsx` | `.nav__container` | `globals/_nav.scss` |
 | `:checked` on the nav toggle input | the user; `Global.tsx` | `.header__nav-toggle input` | `globals/_header.scss` |
+| `.button--primary` | none; the buttons pack ships it | none | `_buttons.scss` |
+| `.button--secondary` | none; the buttons pack ships it | none | `_buttons.scss` |
+| `.button--gray` | none; the buttons pack ships it | none | `_buttons.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.nav__visible`.
+Exempt from the `is-` prefix (4.1.2): `.nav__visible`, `.button--primary`, `.button--secondary`, `.button--gray`.
 
 ## 12.3 Components and hooks
 
