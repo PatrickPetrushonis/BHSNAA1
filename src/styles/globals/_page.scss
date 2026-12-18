@@ -59,6 +59,41 @@
   }
 }
 
+// Centers a page's single block both ways in the content area, whose height is the viewport less
+// the header and the footer reserve. Layout.tsx adds the class when a page passes `centered`.
+.content--center {
+  align-items: center;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  min-height: calc(100vh - #{$banner-height} - #{$footer-height});
+}
+
+// The 404 notice: a bordered circle, centered in the content area by .content--center. The heading
+// and text take the circle's own margins in place of the page's.
+.not-found {
+  align-items: center;
+  background-color: theme(surface);
+  border: 2px solid theme(border);
+  border-radius: 50%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 300px;
+  justify-content: center;
+  padding: $space-md;
+  text-align: center;
+  width: 300px;
+
+  h1 {
+    margin: 0 0 $space-md;
+  }
+
+  p {
+    margin: 0 0 $space-md;
+  }
+}
+
 // Element type as the site rendered before the library: the browser's default
 // sizes, weights and margins for headings and paragraphs, and links that take their parent's
 // weight (inside the main content, `.main-content a` sets 600).

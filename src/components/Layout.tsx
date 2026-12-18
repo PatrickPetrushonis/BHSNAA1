@@ -6,10 +6,11 @@ import { useNavToggle } from '../utils/useNavToggle';
 
 interface LayoutProps {
   pagename: string;
+  centered?: boolean;
   children: ReactNode;
 }
 
-export function Layout({ pagename, children }: LayoutProps) {
+export function Layout({ pagename, centered = false, children }: LayoutProps) {
   const { isNavOpen, toggleNav } = useNavToggle();
 
   // A literal <title> JSX element does not set document.title in a client
@@ -23,7 +24,9 @@ export function Layout({ pagename, children }: LayoutProps) {
       <Header isNavOpen={isNavOpen} onToggle={toggleNav} />
       <Nav isNavOpen={isNavOpen} />
       <div className="main-content">
-        <div className="main__content--centered">{children}</div>
+        <div className={centered ? 'main__content--centered content--center' : 'main__content--centered'}>
+          {children}
+        </div>
       </div>
       <ScrollToTop />
       <Footer />

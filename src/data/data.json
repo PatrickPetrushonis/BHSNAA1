@@ -54,10 +54,10 @@
   },
 
   "notFound": {
-    "pagename": "404 - BHSNAA1",
-    "heading": "Error 404",
-    "message": "Uh oh, looks like you took a wrong turn.",
-    "buttonText": "Try going here",
+    "pagename": "BHSNAA1 - Page Not Found",
+    "heading": "404",
+    "message": "Page not found.",
+    "buttonText": "Return to homepage",
     "buttonHref": "/"
   },
 

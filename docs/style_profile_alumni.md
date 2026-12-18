@@ -204,7 +204,7 @@ Exempt from the `is-` prefix (4.1.2): `.nav__visible`, `.button--primary`, `.but
 | `_header` | `.header__container`, `.header__nav-toggle`, `.nav-icon` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_nav` | `.nav__container`, `.nav__items` | Brand bar |
-| `_page` | `.main-content`, `.main__content--centered`, `.bold`, `.responsive`, `.one-third`, `.two-third`, `.button`, `.disabled` | Themed |
+| `_page` | `.main-content`, `.main__content--centered`, `.content--center`, `.not-found`, `.bold`, `.responsive`, `.one-third`, `.two-third`, `.button`, `.disabled` | Themed |
 | `_footer` | `.footer__container` | Brand bar |
 | `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top`, `.is-visible` | Brand fills |
 | `_newsletters` | `.newsletter__container`, `.newsletter__button--main`, `.newsletter__button--fall`, `.newsletter__button--spring` | Themed |

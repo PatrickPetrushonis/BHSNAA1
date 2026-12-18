@@ -72,7 +72,7 @@ export default function App() {
         <Route
           path="*"
           element={
-            <Layout pagename={notFoundData.pagename}>
+            <Layout pagename={notFoundData.pagename} centered>
               <NotFoundPage data={notFoundData} />
             </Layout>
           }
