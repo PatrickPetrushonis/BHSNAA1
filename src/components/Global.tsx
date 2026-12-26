@@ -20,6 +20,8 @@ export function Header({ isNavOpen, onToggle }: HeaderProps) {
         <input
           type="checkbox"
           name="nav-toggle"
+          aria-label={isNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isNavOpen}
           checked={isNavOpen}
           onChange={onToggle}
         />
