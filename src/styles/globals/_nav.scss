@@ -33,6 +33,11 @@
   margin: 0;
   padding: $banner-height 0 0;
 
+  // The second list follows the separator, so it needs no space above its first row.
+  & + hr + & {
+    padding: 0;
+  }
+
   li {
     height: 44px;
 

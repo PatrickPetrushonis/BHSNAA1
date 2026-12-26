@@ -21,13 +21,16 @@ export function Layout({ pagename, centered = false, children }: LayoutProps) {
 
   return (
     <div id="page-top" className="main-container">
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
       <Header isNavOpen={isNavOpen} onToggle={toggleNav} />
       <Nav isNavOpen={isNavOpen} />
-      <div className="main-content">
+      <main id="main" tabIndex={-1} className="main-content">
         <div className={centered ? 'main__content--centered content--center' : 'main__content--centered'}>
           {children}
         </div>
-      </div>
+      </main>
       <ScrollToTop />
       <Footer />
     </div>

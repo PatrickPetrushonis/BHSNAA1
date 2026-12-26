@@ -12,7 +12,7 @@ interface HeaderProps {
 
 export function Header({ isNavOpen, onToggle }: HeaderProps) {
   return (
-    <div className="header__container">
+    <header className="header__container">
       <h2>
         <Link to="/">BHSNAA1</Link>
       </h2>
@@ -28,7 +28,7 @@ export function Header({ isNavOpen, onToggle }: HeaderProps) {
         <span className="nav-icon"></span>
       </div>
       {THEME_TOGGLE && <ThemeToggle />}
-    </div>
+    </header>
   );
 }
 
@@ -42,7 +42,7 @@ interface NavProps {
 
 export function Nav({ isNavOpen }: NavProps) {
   return (
-    <div className={`nav__container${isNavOpen ? ' nav__visible' : ''}`}>
+    <nav className={`nav__container${isNavOpen ? ' nav__visible' : ''}`} aria-label="Primary">
       <ul className="nav__items">
         <li>
           <Link to="/">Home</Link>
@@ -96,7 +96,9 @@ export function Nav({ isNavOpen }: NavProps) {
         <li>
           <Link to="/officers">Officers</Link>
         </li>
-        <hr />
+      </ul>
+      <hr />
+      <ul className="nav__items">
         <li>
           <a href="/aaii/aaii_mission_statement.pdf" target="_blank" rel="noopener noreferrer">
             AAII Mission Statement
@@ -111,7 +113,7 @@ export function Nav({ isNavOpen }: NavProps) {
           <Link to="/aaii/officers">AAII Officers</Link>
         </li>
       </ul>
-    </div>
+    </nav>
   );
 }
 
@@ -119,7 +121,7 @@ export function Nav({ isNavOpen }: NavProps) {
 
 export function Footer() {
   return (
-    <div className="footer__container"></div>
+    <footer className="footer__container"></footer>
   );
 }
 

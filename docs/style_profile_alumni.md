@@ -210,7 +210,7 @@ Exempt from the `is-` prefix (4.1.2): `.nav__visible`, `.button--primary`, `.but
 | `_newsletters` | `.newsletter__container`, `.newsletter__button--main`, `.newsletter__button--fall`, `.newsletter__button--spring` | Themed |
 | `_officers` | `.card__container`, `.card__officer`, `.card__board`, `.card__officer--title`, `.card__officer--name`, `.card__officer--phone`, `.card__officer--email`, `.card__board--name`, `.card__board--phone`, `.card__board--email` | Themed; title bars brand |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |
-| `_base` | element rules, `.main-container`, `.main-content` | Themed |
+| `_base` | element rules, `.main-container`, `.main-content`, `.skip-link` | Themed |
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
